@@ -60,7 +60,7 @@ await click('Start focus');
 await home(); await launch(OTHER);
 check(front() === APP && (await text()).includes('Stay a while.'), 'focus session blocks limited apps');
 await home(); await launch(APP);
-check((await text()).includes('Stay a while.'), 'focus timer is still there when you come back');
+check((await text()).includes('Give up'), 'focus timer is still there when you come back');
 await click('Give up');
 check((await text()).includes('1 wilted'), 'giving up wilts a lily');
 

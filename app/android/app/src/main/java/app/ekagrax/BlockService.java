@@ -12,6 +12,7 @@ import android.view.accessibility.AccessibilityEvent;
 /** Watches which app is in front and brings EkagraX over it when it should be paused or blocked. */
 public class BlockService extends AccessibilityService {
     static String pendingPkg, pendingMode;
+    static long pendingAt;
     private String current;
     private final Handler handler = new Handler(Looper.getMainLooper());
     // ponytail: polls every 5s while a limited app is open, so a block can be up to 5s late
@@ -49,6 +50,7 @@ public class BlockService extends AccessibilityService {
     private void block(String mode) {
         pendingPkg = current;
         pendingMode = mode;
+        pendingAt = System.currentTimeMillis();
         current = null;
         handler.removeCallbacks(tick);
         startActivity(new Intent(this, MainActivity.class)

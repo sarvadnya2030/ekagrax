@@ -7,7 +7,7 @@ A focus app that limits distracting apps and grows a lily while you focus.
 - Colour themes and lily styles
 - No accounts, no data collection
 
-**Status:** Android is in testing. iOS has the screens but no app blocking yet. Group leaderboard and duels are design mockups only (`mockup_v4.html`).
+**Status:** Android passes the end-to-end test on an emulator; not yet tried on a physical phone. iOS has the screens but no app blocking yet. Group leaderboard and duels are design mockups only (`mockup_v4.html`).
 
 ## Build (Android)
 

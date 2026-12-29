@@ -105,7 +105,6 @@ public class BlockerPlugin extends Plugin {
             out.put("pkg", BlockService.pendingPkg).put("mode", BlockService.pendingMode)
                .put("name", label(BlockService.pendingPkg))
                .put("extrasLeft", Store.extrasLeft(getContext(), BlockService.pendingPkg));
-        BlockService.pendingPkg = null;
         call.resolve(out);
     }
 
@@ -114,6 +113,7 @@ public class BlockerPlugin extends Plugin {
     public void allow(PluginCall call) {
         String pkg = call.getString("pkg");
         if (pkg == null) { call.reject("pkg required"); return; }
+        BlockService.pendingPkg = null;
         long now = System.currentTimeMillis();
         int extra = call.getInt("minutes", 0);
         android.content.SharedPreferences.Editor e = Store.prefs(getContext()).edit().putLong("pass_" + pkg, now + 60000);
@@ -128,6 +128,7 @@ public class BlockerPlugin extends Plugin {
 
     @PluginMethod
     public void goHome(PluginCall call) {
+        BlockService.pendingPkg = null;
         getContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         call.resolve();

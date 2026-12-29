@@ -117,6 +117,7 @@ function blocked({pkg, name, mode, extrasLeft = 2}) {
   screen('c', el('div', 'arch', lily()), el('h1', '', title), el('p', 'dim', line), mode === 'limit' && extrasLeft ? why : null, wait,
     btn(`Close ${name}`, async () => { await Blocker.goHome(); home() }, 'btn push'), mode === 'focus' || (mode === 'limit' && !extrasLeft) ? null : go);
   if (mode === 'limit' && !extrasLeft) wait.textContent = 'No extra time left today.';
+  if (mode === 'focus') m.append(btn('Back to my lily', focusScreen, 'quiet'));
   if (mode === 'focus' || (mode === 'limit' && !extrasLeft)) return;
   let left = mode === 'breath' ? 5 : extrasLeft > 1 ? 30 : 60;
   const draw = () => {
