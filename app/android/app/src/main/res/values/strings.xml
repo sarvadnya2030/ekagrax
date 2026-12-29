@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EkagraX</string>
+    <string name="title_activity_main">EkagraX</string>
+    <string name="package_name">app.ekagrax</string>
+    <string name="custom_url_scheme">app.ekagrax</string>
+    <string name="service_description">EkagraX watches which app is in front so it can pause or block the apps you limit. It does not read what is on your screen, and nothing leaves your phone.</string>
+</resources>

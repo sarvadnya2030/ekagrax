@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EkagraX</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{min-height:100vh;font:15px/1.5 'DM Sans',system-ui,sans-serif;color:var(--text);
+ background:radial-gradient(110% 50% at 80% -5%,var(--a34),transparent 70%),var(--bg) fixed}
+main{min-height:100vh;display:flex;flex-direction:column;padding:max(40px,env(safe-area-inset-top)) 22px 24px}
+h1,.big{font-family:'Cormorant Garamond',Georgia,serif}
+h1{font-size:40px;font-style:italic;font-weight:400;line-height:1.1}
+.big{font-size:82px;font-weight:300;line-height:1.05}
+.dim{color:var(--dim)}.c{text-align:center;align-items:center}
+.card,select,textarea{font:inherit;color:inherit;background:var(--text5);border:1px solid var(--a18);border-radius:26px;padding:15px 18px;margin-top:10px;width:100%;text-align:left}
+option{color:#000}
+.row{display:flex;justify-content:space-between;gap:10px}
+.bar{height:4px;border-radius:3px;background:var(--text10);margin-top:11px;width:100%}
+.bar i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--b),var(--a))}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--a);color:var(--on);border:0;border-radius:99px;padding:17px;font-weight:600;width:100%;margin-top:12px}
+.btn:disabled{opacity:.35}
+.quiet{background:none;border:0;color:var(--dim);padding:14px}
+.push{margin-top:auto}
+.arch{width:250px;height:300px;flex:none;margin:14px auto 4px;border-radius:125px 125px 30px 30px;border:1px solid var(--a35);display:grid;place-items:center}
+.arch svg{width:236px;height:236px;filter:drop-shadow(0 8px 22px var(--b70))}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.garden svg{width:100%;aspect-ratio:3/4;border-radius:40px 40px 18px 18px;padding:6px;border:1px solid var(--a20)}
+.garden .wilt{filter:grayscale(1) opacity(.45)}
+</style>
+<svg width="0" height="0" style="position:absolute" id="defs"></svg>
+<main id="m"></main>
+<script src="look.js"></script>
+<script src="app.js"></script>

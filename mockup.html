@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EkagraX mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* black = quiet, orange = warmth and action (used only where we want the eye), no red = no guilt */
+:root{--bg:#070504;--card:#ffffff0a;--text:#fbeee0;--dim:#9c877a;--warm:#ff7a1a}
+*{margin:0;box-sizing:border-box}
+body{background:#120d0a;color:var(--text);font:14px/1.5 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:32px}
+figure{text-align:center}figcaption{color:var(--dim);padding-top:12px}
+.phone{width:320px;height:680px;border-radius:44px;border:8px solid #000;padding:38px 22px 24px;display:flex;flex-direction:column;text-align:left;overflow:hidden;position:relative;
+ background:radial-gradient(120% 55% at 50% -5%,#ff7a1a55,#7a2a0522 45%,transparent 70%),var(--bg)}
+figure:nth-of-type(2) .phone{background:radial-gradient(75% 40% at 50% 30%,#ff7a1a4d,transparent 70%),var(--bg)}
+figure:nth-of-type(3) .phone{background:radial-gradient(130% 60% at 50% 105%,#ff6a0066,#5c1d0433 50%,transparent 75%),var(--bg)}
+.phone::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,.big{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+h1{font-size:40px;font-style:italic;line-height:1.1}
+.big{font-size:82px;line-height:1.05;letter-spacing:-.02em}
+.dim{color:var(--dim)}.c{text-align:center;align-items:center}
+.card{background:var(--card);border:1px solid #ffb4781f;border-radius:26px;padding:15px 18px;margin-top:10px}
+.row{display:flex;justify-content:space-between}
+.bar{height:4px;border-radius:3px;background:#ffffff12;margin-top:11px}
+.bar i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,#8a3208,#ff9a3d);box-shadow:0 0 12px #ff7a1a99}
+.btn{margin-top:auto;background:linear-gradient(135deg,#ffa347,#ff6412);color:#1a0800;border-radius:99px;padding:17px;text-align:center;font-weight:600;width:100%;box-shadow:0 10px 34px #ff6a0059}
+.ghost{background:none;box-shadow:none;color:var(--dim)}
+.ring{width:250px;height:250px;margin:44px 0 18px;filter:drop-shadow(0 0 18px #ff7a1a88)}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.garden svg{width:100%;aspect-ratio:1;background:linear-gradient(#ffffff08,#ff7a1a1f);border-radius:22px;padding:12px}
+.garden svg:nth-child(3n+2){transform:translateY(14px)}
+nav{flex-wrap:wrap;align-items:center;width:100%;display:flex;gap:10px;justify-content:center}
+nav button{display:flex;gap:8px;align-items:center;background:#ffffff0d;border:0;border-radius:99px;padding:9px 16px;color:var(--text);font:inherit;cursor:pointer}
+nav i{width:14px;height:14px;border-radius:50%;background:#ff7a1a}
+</style>
+<nav><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='')"><i style="filter:"></i>Ember</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-8deg) saturate(.65) brightness(1.15)')"><i style="filter:hue-rotate(-8deg) saturate(.65) brightness(1.15)"></i>Peach</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(18deg)')"><i style="filter:hue-rotate(18deg)"></i>Gold</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(55deg)')"><i style="filter:hue-rotate(55deg)"></i>Lime</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(120deg)')"><i style="filter:hue-rotate(120deg)"></i>Jade</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(150deg)')"><i style="filter:hue-rotate(150deg)"></i>Teal</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(180deg)')"><i style="filter:hue-rotate(180deg)"></i>Ocean</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(205deg) saturate(1.3)')"><i style="filter:hue-rotate(205deg) saturate(1.3)"></i>Sapphire</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-115deg)')"><i style="filter:hue-rotate(-115deg)"></i>Violet</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-115deg) saturate(.55) brightness(1.15)')"><i style="filter:hue-rotate(-115deg) saturate(.55) brightness(1.15)"></i>Lavender</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-75deg)')"><i style="filter:hue-rotate(-75deg)"></i>Magenta</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-42deg)')"><i style="filter:hue-rotate(-42deg)"></i>Rose</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate(-32deg) saturate(1.4) brightness(.85)')"><i style="filter:hue-rotate(-32deg) saturate(1.4) brightness(.85)"></i>Crimson</button><button onclick="document.querySelectorAll('.phone').forEach(p=>p.style.filter='grayscale(1) brightness(1.15)')"><i style="filter:grayscale(1) brightness(1.15)"></i>Moonlight</button><label>Any colour <input type="range" min="0" max="360" value="0" oninput="document.querySelectorAll('.phone').forEach(p=>p.style.filter='hue-rotate('+this.value+'deg)')"></label></nav>
+
+
+<!-- one flower, reused: petals are a single shape rotated -->
+<svg width="0" height="0" style="position:absolute">
+  <defs><radialGradient id="f" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56"><stop offset="0" stop-color="#ffe2b8"/><stop offset=".55" stop-color="#ff8a2a"/><stop offset="1" stop-color="#b23c05"/></radialGradient><path id="p" d="M0 0C-7-10-17-24-13-38C-10-48-3-50 3-59C3-50 12-45 13-35C15-22 6-10 0 0Z"/></defs>
+  <symbol id="bloom" viewBox="-60 -60 120 120"><g fill="url(#f)" opacity=".75"><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(300)"/></g><g fill="url(#f)"><use href="#p" transform="rotate(0)"/><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(240)"/></g><g fill="none" stroke="#ffe2b8" stroke-width=".8" opacity=".6"><path transform="rotate(0)" d="M0-8Q-2-28 1-46"/><path transform="rotate(60)" d="M0-8Q-2-28 1-46"/><path transform="rotate(120)" d="M0-8Q-2-28 1-46"/><path transform="rotate(180)" d="M0-8Q-2-28 1-46"/><path transform="rotate(240)" d="M0-8Q-2-28 1-46"/><path transform="rotate(300)" d="M0-8Q-2-28 1-46"/></g><g fill="#7a2203"><g transform="rotate(60)"><circle cx="-3" cy="-17" r="1.1"/><circle cx="3" cy="-21" r=".9"/><circle cx="0" cy="-25" r=".8"/></g><g transform="rotate(180)"><circle cx="-3" cy="-17" r="1.1"/><circle cx="3" cy="-21" r=".9"/><circle cx="0" cy="-25" r=".8"/></g><g transform="rotate(300)"><circle cx="-3" cy="-17" r="1.1"/><circle cx="3" cy="-21" r=".9"/><circle cx="0" cy="-25" r=".8"/></g></g><g transform="rotate(-40)"><path d="M0 0Q5-16 2-31" fill="none" stroke="#ffe9c7" stroke-width="1.2"/><ellipse cx="2" cy="-32" rx="1.8" ry="4" transform="rotate(60 2 -32)" fill="#5a1a02"/></g><g transform="rotate(5)"><path d="M0 0Q5-16 2-31" fill="none" stroke="#ffe9c7" stroke-width="1.2"/><ellipse cx="2" cy="-32" rx="1.8" ry="4" transform="rotate(60 2 -32)" fill="#5a1a02"/></g><g transform="rotate(50)"><path d="M0 0Q5-16 2-31" fill="none" stroke="#ffe9c7" stroke-width="1.2"/><ellipse cx="2" cy="-32" rx="1.8" ry="4" transform="rotate(60 2 -32)" fill="#5a1a02"/></g><g transform="rotate(140)"><path d="M0 0Q5-16 2-31" fill="none" stroke="#ffe9c7" stroke-width="1.2"/><ellipse cx="2" cy="-32" rx="1.8" ry="4" transform="rotate(60 2 -32)" fill="#5a1a02"/></g><g transform="rotate(215)"><path d="M0 0Q5-16 2-31" fill="none" stroke="#ffe9c7" stroke-width="1.2"/><ellipse cx="2" cy="-32" rx="1.8" ry="4" transform="rotate(60 2 -32)" fill="#5a1a02"/></g></symbol>
+  <symbol id="wilt" viewBox="-60 -60 120 120">
+    <g fill="#4a4d55" transform="translate(0 -6)"><use href="#p" transform="rotate(150)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(212)"/></g>
+    <circle cy="-6" r="7" fill="#6b5a4c"/>
+  </symbol>
+</svg>
+
+<figure><div class="phone">
+  <p class="dim">Tuesday</p><h1>Today</h1>
+  <div class="big">1h 42m</div><p class="dim">on your phone</p>
+  <div class="card"><div class="row"><b>Instagram</b><span class="dim">24 / 30 min</span></div><div class="bar"><i style="width:80%"></i></div></div>
+  <div class="card"><div class="row"><b>YouTube</b><span class="dim">18 / 45 min</span></div><div class="bar"><i style="width:40%"></i></div></div>
+  <div class="card"><div class="row"><b>Snapchat</b><span class="dim">Blocked</span></div><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="card c dim">+ Add an app</div>
+  <div class="btn">Start focus</div>
+</div><figcaption>Home</figcaption></figure>
+
+<figure><div class="phone c">
+  <svg class="ring" viewBox="-120 -120 240 240">
+    <circle r="110" fill="none" stroke="#ffffff12" stroke-width="3"/>
+    <circle r="110" fill="none" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90)"/>
+    <use href="#bloom" x="-75" y="-75" width="150" height="150"/>
+  </svg>
+  <div class="big">16:00</div><p class="dim">Your lily is opening.</p>
+  <div class="btn ghost">Give up (it will wilt)</div>
+</div><figcaption>Focus, 25 min</figcaption></figure>
+
+<figure><div class="phone c">
+  <svg class="ring" viewBox="-60 -60 120 120"><use href="#bloom" x="-60" y="-60" width="120" height="120" opacity=".55"/></svg>
+  <h1>Breathe.</h1><p class="dim">Instagram is done for today.</p>
+  <div class="card dim" style="width:100%">Why do you want more time?</div>
+  <p class="dim" style="margin-top:14px">Unlock available in 0:22</p>
+  <div class="btn">Close Instagram</div>
+</div><figcaption>Block screen</figcaption></figure>
+
+<figure><div class="phone">
+  <h1>Night garden</h1><p class="dim">This week: 9 blooms, 1 wilted</p>
+  <div class="garden" id="g"></div>
+  <div class="card" style="margin-top:24px"><div class="row"><b>Focused</b><span>3h 45m</span></div></div>
+  <div class="btn">Plant another</div>
+</div><figcaption>Garden</figcaption></figure>
+
+<script>
+g.innerHTML=[...'1111011111'].map(x=>`<svg viewBox="-60 -60 120 120"><use href="#${+x?'bloom':'wilt'}" x="-60" y="-60" width="120" height="120"/></svg>`).join('')
+</script>

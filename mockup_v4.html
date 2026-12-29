@@ -1,0 +1,152 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EkagraX mockup v3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#15110f;color:#eee;font:14px/1.5 'DM Sans',system-ui,sans-serif;padding:24px}
+nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+nav b{width:70px;color:#998}
+button{font:inherit;color:#eee;background:#ffffff0d;border:1px solid transparent;border-radius:99px;padding:8px 15px;cursor:pointer;display:flex;gap:8px;align-items:center}
+button.on{border-color:#fff8}
+button i{width:14px;height:14px;border-radius:50%}
+#why{text-align:center;color:#998;min-height:22px;margin-bottom:12px}
+main{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+figure{text-align:center}figcaption{color:#998;padding-top:10px}
+.phone{width:320px;height:680px;border-radius:44px;border:8px solid #000;padding:38px 22px 24px;display:flex;flex-direction:column;text-align:left;overflow:hidden;position:relative;color:var(--text);
+ background:radial-gradient(110% 50% at 80% -5%,color-mix(in srgb,var(--a) 34%,transparent),transparent 70%),radial-gradient(90% 40% at 0% 100%,color-mix(in srgb,var(--b) 40%,transparent),transparent 70%),var(--bg)}
+.phone::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,.big{font-family:'Cormorant Garamond',Georgia,serif}
+h1{font-size:40px;font-style:italic;font-weight:400;line-height:1.1}
+.big{font-size:82px;font-weight:300;line-height:1.05;font-variant-numeric:lining-nums}
+.dim{color:var(--dim)}.c{text-align:center;align-items:center}
+.card{background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid color-mix(in srgb,var(--a) 18%,transparent);border-radius:26px;padding:15px 18px;margin-top:10px;width:100%}
+.row{display:flex;justify-content:space-between}
+.bar{height:4px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,transparent);margin-top:11px}
+.bar i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--b),var(--a))}
+.btn{margin-top:auto;background:var(--a);color:var(--on);border-radius:99px;padding:17px;text-align:center;font-weight:600;width:100%;box-shadow:0 10px 30px color-mix(in srgb,var(--a) 35%,transparent)}
+.quiet{margin-top:auto;color:var(--dim);padding:17px}
+.arch{width:250px;height:300px;margin:6px 0 4px;border-radius:125px 125px 30px 30px;border:1px solid color-mix(in srgb,var(--a) 35%,transparent);
+ background:radial-gradient(60% 50% at 50% 48%,color-mix(in srgb,var(--a) 30%,transparent),transparent);display:grid;place-items:center}
+.arch svg{width:236px;height:236px;filter:drop-shadow(0 8px 22px color-mix(in srgb,var(--b) 70%,transparent))}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.garden svg{width:100%;aspect-ratio:3/4;border-radius:40px 40px 18px 18px;padding:6px;background:linear-gradient(transparent,color-mix(in srgb,var(--a) 18%,transparent));border:1px solid color-mix(in srgb,var(--a) 20%,transparent)}
+.garden svg:nth-child(3n+2){transform:translateY(14px)}
+.card.me{border-color:var(--a);background:color-mix(in srgb,var(--a) 16%,transparent)}
+.podium{display:flex;align-items:flex-end;gap:8px;margin:14px 0 4px}
+.pod{flex:1;display:flex;flex-direction:column;align-items:center}.pod svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a) 60%,transparent))}
+.pod div{width:100%;margin-top:6px;border-radius:22px 22px 8px 8px;background:linear-gradient(color-mix(in srgb,var(--a) 45%,transparent),transparent);display:grid;place-items:center;font:italic 30px 'Cormorant Garamond',serif}
+.vs{display:flex;align-items:center;justify-content:space-between;width:100%;margin:30px 0 20px}.vs>div{display:flex;flex-direction:column;align-items:center}
+.vs em{font:italic 34px 'Cormorant Garamond',serif;color:var(--a)}.big.s{font-size:36px}
+.podium{margin-top:4px}.podium~.card{padding:9px 18px;margin-top:7px}
+</style>
+
+<nav id="pal"><b>Colour</b></nav>
+<p id="why"></p>
+<nav id="sty"><b>Lily</b></nav>
+
+<svg width="0" height="0" style="position:absolute" id="defs"></svg>
+
+<main>
+<figure><div class="phone">
+  <p class="dim">Tuesday evening</p><h1>Today</h1>
+  <div class="big">1h 42m</div><p class="dim">on your phone, 26m less than Monday</p>
+  <div class="card"><div class="row"><b>Instagram</b><span class="dim">6 min left</span></div><div class="bar"><i style="width:80%"></i></div></div>
+  <div class="card"><div class="row"><b>YouTube</b><span class="dim">27 min left</span></div><div class="bar"><i style="width:40%"></i></div></div>
+  <div class="card"><div class="row"><b>Snapchat</b><span class="dim">Resting until tomorrow</span></div><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="card c dim">+ Add an app</div>
+  <div class="btn">Start focus</div>
+</div><figcaption>Home</figcaption></figure>
+
+<figure><div class="phone c" id="focus">
+  <h1>Stay a while.</h1>
+  <div class="arch" style="margin-top:22px"><svg viewBox="-70 -70 140 140"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg></div>
+  <div class="big" id="t">25:00</div><p class="dim" id="msg"></p>
+  <div class="bar" style="width:70%"><i id="fill"></i></div>
+  <div class="quiet">Give up (it will wilt)</div>
+</div><figcaption>Focus <input type="range" id="sl" min="0" max="1" step=".001" oninput="stop();bloom(+this.value)"> <button style="display:inline;padding:3px 12px" onclick="play()">Play</button></figcaption></figure>
+
+<figure><div class="phone c">
+  <div class="arch"><svg viewBox="-70 -70 140 140" style="opacity:.8"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg></div>
+  <h1>Breathe in.</h1><p class="dim">Instagram is resting until tomorrow.</p>
+  <div class="card dim" style="margin-top:18px">What did you come here for?</div>
+  <p class="dim" style="margin-top:12px">5 more minutes unlocks in 0:22</p>
+  <div class="btn">Close Instagram</div>
+</div><figcaption>Block screen</figcaption></figure>
+
+<figure><div class="phone">
+  <h1>Night garden</h1><p class="dim">9 lilies this week</p>
+  <div class="garden" id="g"></div>
+  <div class="card" style="margin-top:26px"><div class="row"><b>Focused</b><span>3h 45m</span></div></div>
+  <div class="btn">Plant another</div>
+</div><figcaption>Garden</figcaption></figure>
+<figure><div class="phone">
+  <h1>Night owls</h1><p class="dim">5 friends, 3 days left</p>
+  <div class="podium"><div class="pod"><svg viewBox="-70 -70 140 140" style="width:62px;height:62px"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg><b>Rohan</b><span class="dim">12h 05m</span><div style="height:64px">2</div></div><div class="pod"><svg viewBox="-70 -70 140 140" style="width:86px;height:86px"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg><b>Aanya</b><span class="dim">14h 20m</span><div style="height:96px">1</div></div><div class="pod"><svg viewBox="-70 -70 140 140" style="width:52px;height:52px"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg><b>You</b><span class="dim">9h 45m</span><div style="height:42px">3</div></div></div>
+  <div class="card row me"><span><span class="dim">3</span>&emsp;<b>You</b></span><span>9h 45m</span></div><div class="card row"><span><span class="dim">4</span>&emsp;<b>Meera</b></span><span>8h 10m</span></div><div class="card row"><span><span class="dim">5</span>&emsp;<b>Kabir</b></span><span>6h 30m</span></div>
+  <div class="card"><div class="row"><b>Group garden</b><span class="dim">51 of 60h</span></div><div class="bar"><i style="width:85%"></i></div></div>
+  <div class="btn">Challenge a friend</div>
+</div><figcaption>Group (sample names)</figcaption></figure>
+<figure><div class="phone c">
+  <h1>The duel</h1><p class="dim">Most focus by Sunday night</p>
+  <div class="vs"><div><svg viewBox="-70 -70 140 140" style="width:118px;height:118px"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg><b>You</b><div class="big s">9h 45m</div></div><em>vs</em><div style="--p:.7"><svg viewBox="-70 -70 140 140" style="width:118px;height:118px"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg><b>Rohan</b><div class="big s">12h 05m</div></div></div>
+  <div class="bar" style="width:100%;height:10px"><i style="width:45%;height:10px"></i></div>
+  <p class="dim" style="margin-top:12px">2h 20m behind. Five 30-minute sessions puts you ahead.</p>
+  <div class="card" style="margin-top:22px;text-align:left"><b>Rohan</b> <span class="dim">is focusing right now</span></div>
+  <div class="card dim">Stake: loser buys chai</div>
+  <div class="btn">Focus now</div>
+</div><figcaption>1 v 1</figcaption></figure>
+</main>
+
+<script>
+// name: background, text, dim text, accent, deep, petal light, text on button, reason
+const PAL={
+ Princess:['#0d0509','#ffe3f0','#b8849c','#ff4f9e','#a8125c','#ffd9ec','#22000f','Hot pink on black, with a pink lily.'],
+ 'Cherry matcha':['#670626','#e4f0d3','#bad797','#bad797','#7f9a62','#f1f8e6','#670626','Cherry and matcha, from your pin.'],
+ 'Raspberry lemon':['#c8154b','#fff8b6','#ffd9c4','#fff8b6','#f277a8','#ffffff','#a80f3e','Raspberry and lemon, from your pin. The loudest one.'],
+ 'Cherry blush':['#670626','#f8dfe5','#e8b7c2','#e8b7c2','#b0506c','#fff0f3','#670626','Cherry and blush, from your pin.'],
+ Ember:  ['#0a0605','#fbeee0','#a58e80','#ff7a1a','#8f2d06','#ffe0b0','#1a0800','Warm on black: the energy to start, without a bright screen.'],
+ Terracotta:['#17100d','#f6e9df','#a89387','#d9774f','#6e2f22','#f7d3bd','#1c0c05','Muted clay: warm but less urgent than pure orange.'],
+ Sage:   ['#0c100d','#e9efe4','#8d9a89','#a3bf8f','#3f5a40','#eef6dc','#0e1a0c','Low-saturation green: nature cue, easy to look at for 25 minutes.'],
+ Dusk:   ['#0c0b14','#ece9f7','#918ca8','#a99bf0','#463a8c','#efe8ff','#110c28','Deep blue-violet: an evening, wind-down mood.'],
+ 'Blush noir':['#110a0d','#f8e8ea','#a98d93','#e8919f','#7c2b45','#ffe3e0','#240a10','Dusty pink on plum black: soft, the most Pinterest one.'],
+ Cream:  ['#f4ebe0','#2b1c14','#80695b','#c4571f','#e8a06a','#fff6e8','#fff8f0','Light mode: paper and burnt orange, for daytime.']
+};
+const turn=(n,f)=>[...Array(n)].map((_,i)=>f(i*360/n,i)).join('');
+const grad='<defs><radialGradient id="pg" gradientUnits="userSpaceOnUse" r="62"><stop offset=".05" style="stop-color:var(--l)"/><stop offset=".55" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></radialGradient></defs>';
+const petal='M0 0C-8-9-24-22-19-42C-15-54-4-55 2-66C3-55 17-50 19-37C21-21 8-9 0 0Z';
+const open=a=>`style="transform:rotate(calc(${a>180?a-360:a}deg * var(--p,1))) scale(calc(.4 + .6 * var(--p,1)))"`;
+const stamen=(a,len)=>`<g ${open(a)} opacity=".95"><path d="M0 0Q${len*.2} ${-len*.55} 3 ${-len}" fill="none" style="stroke:var(--l)" stroke-width="1"/><ellipse cx="3" cy="${-len}" rx="1.6" ry="4" transform="rotate(65 3 ${-len})" style="fill:var(--b)"/></g>`;
+const STYLE={
+ Stargazer:turn(3,a=>`<g ${open((a+60)%360)} opacity=".72"><path d="${petal}" fill="url(#pg)"/></g>`)
+  +turn(3,a=>`<g ${open(a)}><path d="${petal}" fill="url(#pg)"/><path d="M0-6C-3-24 3-40 2-58" fill="none" style="stroke:var(--l)" stroke-width="1.3" opacity=".8"/>`
+  +[[-6,-18],[5,-22],[-8,-29],[7,-33],[-3,-25],[3,-14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1" style="fill:var(--b)"/>`).join('')+'</g>')
+  +[-35,8,50,150,215,268].map((a,i)=>stamen(a,30+i%3*5)).join(''),
+ 'Spider lily':turn(9,(a,i)=>`<g ${open(a)}><path d="M0 0C-4-22-2-48 16-54C28-57 34-46 27-40C28-48 22-51 16-48C5-42 5-20 0 0Z" fill="url(#pg)" transform="scale(${i%2?.86:1})"/></g>`)
+  +turn(7,a=>`<g ${open((a+17)%360)}><path d="M0 0C-3-34 8-62 30-63" fill="none" style="stroke:var(--a)" stroke-width=".8"/><circle cx="30" cy="-63" r="1.8" style="fill:var(--l)"/></g>`),
+ Calla:'<path d="M-3 62C-4 46-2 34 2 22" fill="none" style="stroke:var(--b)" stroke-width="5" stroke-linecap="round"/>'
+  +'<g transform="translate(0 -10)"><g style="transform-origin:2px 36px;transform:scale(calc(.25 + .75 * var(--p,1)),calc(.6 + .4 * var(--p,1)))"><path d="M2 36C-30 24-48-8-34-32C-20-54 14-40 34-58C36-30 44-6 26 16C18 27 10 32 2 36Z" fill="url(#pg)"/>'
+  +'<path d="M2 36C-18 14-20-14-6-30C6-42 22-38 30-50C24-24 30-2 18 16C12 26 6 32 2 36Z" style="fill:var(--l)" opacity=".85"/>'
+  +'<path d="M4 24C-2 6 0-12 8-22C13-25 14-20 12-14C9-2 8 12 4 24Z" style="fill:var(--a)"/></g></g>'
+};
+const flower=s=>`<symbol id="lily" viewBox="-70 -70 140 140">${STYLE[s]}</symbol>`;
+g.innerHTML=Array(9).fill('<svg viewBox="-70 -70 140 140"><use href="#lily" x="-70" y="-70" width="140" height="140"/></svg>').join('');
+
+function pick(row,name){[...row.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.textContent===name))}
+function setPal(n){const p=PAL[n];['bg','text','dim','a','b','l','on'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,p[i]));why.textContent=p[7];pick(pal,n)}
+function setSty(n){defs.innerHTML=grad+flower(n);pick(sty,n)}
+for(const [row,obj,fn] of [[pal,PAL,setPal],[sty,STYLE,setSty]])
+  for(const n in obj){const b=document.createElement('button');b.innerHTML=(obj===PAL?`<i style="background:${PAL[n][3]}"></i>`:'')+n;b.onclick=()=>fn(n);row.append(b)}
+const q=new URLSearchParams(location.search);
+let raf;
+function bloom(p){focus_.style.setProperty('--p',p*p*(3-2*p));sl.value=p;fill.style.width=p*100+'%';
+  const left=Math.round(1500*(1-p));t.textContent=String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  msg.textContent=p<.15?'A bud. Stay with it.':p<.6?'Your lily is opening.':p<1?'Almost there.':'In full bloom.'}
+function stop(){cancelAnimationFrame(raf)}
+// demo speed: 25 minutes plays in 12 seconds; the app uses the real elapsed time
+function play(){stop();const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/12000);bloom(p);if(p<1)raf=requestAnimationFrame(f)})(t0)}
+const focus_=document.getElementById('focus');
+setPal(q.get('c')||'Ember');setSty(q.get('s')||'Stargazer');
+q.has('p')?bloom(+q.get('p')):play();
+</script>

@@ -1,0 +1,14 @@
+# secrets: never commit
+keys/
+*.jks
+*.keystore
+keystore.properties
+# build output and local files
+node_modules/
+app/android.cap6/
+release/*.apk
+release/*.aab
+*.apk
+local.properties
+build/
+.gradle/
