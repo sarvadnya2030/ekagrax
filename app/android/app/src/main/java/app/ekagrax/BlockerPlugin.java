@@ -34,14 +34,19 @@ public class BlockerPlugin extends Plugin {
         String on = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         call.resolve(new JSObject()
             .put("usage", mode == AppOpsManager.MODE_ALLOWED)
-            .put("service", on != null && on.contains(c.getPackageName() + "/")));
+            .put("service", on != null && on.contains(c.getPackageName() + "/"))
+            .put("battery", ((android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(c.getPackageName())));
     }
 
     @PluginMethod
     public void openSettings(PluginCall call) {
-        String which = "usage".equals(call.getString("which"))
-            ? Settings.ACTION_USAGE_ACCESS_SETTINGS : Settings.ACTION_ACCESSIBILITY_SETTINGS;
-        getContext().startActivity(new Intent(which).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        String which = call.getString("which", "");
+        Intent page = "usage".equals(which) ? new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+            // the app's own info page: Battery, then Unrestricted. Needs no extra permission.
+            : "battery".equals(which) ? new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.parse("package:" + getContext().getPackageName()))
+            : new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        getContext().startActivity(page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         call.resolve();
     }
 
@@ -103,26 +108,27 @@ public class BlockerPlugin extends Plugin {
         JSObject out = new JSObject();
         if (BlockService.pendingPkg != null)
             out.put("pkg", BlockService.pendingPkg).put("mode", BlockService.pendingMode)
-               .put("name", label(BlockService.pendingPkg))
-               .put("extrasLeft", Store.extrasLeft(getContext(), BlockService.pendingPkg));
+               .put("name", label(BlockService.pendingPkg));
         call.resolve(out);
     }
 
-    /** Let the user into the app: after a breath, or for a few extra minutes. */
+    /** Let the user into the app after a breath. Never once the day's time is used up. */
     @PluginMethod
     public void allow(PluginCall call) {
         String pkg = call.getString("pkg");
         if (pkg == null) { call.reject("pkg required"); return; }
+        if (Store.spent(getContext(), pkg)) { call.reject("time is up for today"); return; }
         BlockService.pendingPkg = null;
-        long now = System.currentTimeMillis();
-        int extra = call.getInt("minutes", 0);
-        android.content.SharedPreferences.Editor e = Store.prefs(getContext()).edit().putLong("pass_" + pkg, now + 60000);
-        if (extra > 0 && Store.extrasLeft(getContext(), pkg) == 0) { call.reject("no extra time left today"); return; }
-        if (extra > 0) Store.useExtra(getContext(), pkg);
-        if (extra > 0) e.putLong("until_" + pkg, now + extra * 60000L);
-        e.apply();
+        Store.prefs(getContext()).edit().putLong("pass_" + pkg, System.currentTimeMillis() + 60000).apply();
         Intent open = getContext().getPackageManager().getLaunchIntentForPackage(pkg);
         if (open != null) getContext().startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void share(PluginCall call) {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.getString("text", ""));
+        getContext().startActivity(Intent.createChooser(send, "Send my score").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         call.resolve();
     }
 

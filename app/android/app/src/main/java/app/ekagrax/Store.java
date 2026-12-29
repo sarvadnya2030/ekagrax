@@ -19,14 +19,10 @@ class Store {
         catch (JSONException e) { return new JSONObject(); }
     }
 
-    static final int EXTRAS_PER_DAY = 2;
-
-    private static String extrasKey(String pkg) {
-        Calendar d = Calendar.getInstance();
-        return "extra_" + d.get(Calendar.YEAR) + "_" + d.get(Calendar.DAY_OF_YEAR) + "_" + pkg;
+    static boolean spent(Context c, String pkg) {
+        int limit = limits(c).optInt(pkg, -1);
+        return limit >= 0 && usedToday(c).getOrDefault(pkg, 0L) >= limit * 60000L;
     }
-    static int extrasLeft(Context c, String pkg) { return Math.max(0, EXTRAS_PER_DAY - prefs(c).getInt(extrasKey(pkg), 0)); }
-    static void useExtra(Context c, String pkg) { prefs(c).edit().putInt(extrasKey(pkg), prefs(c).getInt(extrasKey(pkg), 0) + 1).apply(); }
 
     /** package name -> milliseconds in the foreground since midnight */
     static Map<String, Long> usedToday(Context c) {

@@ -15,7 +15,7 @@ public class BlockService extends AccessibilityService {
     static long pendingAt;
     private String current;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    // ponytail: polls every 5s while a limited app is open, so a block can be up to 5s late
+    // ponytail: polls every 2s while a limited app is open, so a block can be up to 2s late
     private final Runnable tick = this::check;
 
     @Override
@@ -35,13 +35,12 @@ public class BlockService extends AccessibilityService {
         handler.removeCallbacks(tick);
         int limit = Store.limits(this).optInt(current == null ? "" : current, -1);
         if (limit < 0) return;
-        handler.postDelayed(tick, 5000);
+        handler.postDelayed(tick, 2000);
         if (!((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
         SharedPreferences s = Store.prefs(this);
         long now = System.currentTimeMillis();
         if (s.getLong("focusUntil", 0) > now) block("focus");
-        else if (s.getLong("until_" + current, 0) <= now
-                && Store.usedToday(this).getOrDefault(current, 0L) >= limit * 60000L) block("limit");
+        else if (Store.spent(this, current)) block("limit");
         else if (s.getLong("pass_" + current, 0) <= now) block("breath");
         // still inside the app: keep the breath pass alive for a minute after leaving
         else s.edit().putLong("pass_" + current, now + 60000).apply();

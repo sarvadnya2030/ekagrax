@@ -8,7 +8,7 @@ EkagraX helps you use your phone on purpose.
 
 - Set a daily limit for any app.
 - Take a 5 second breath before a limited app opens.
-- When time is up, the app rests until tomorrow.
+- When time is up, the app is locked until tomorrow.
 - Start a 25 minute focus session and watch your lily bloom.
 - Keep your lilies in a night garden.
 - Choose your colours and your lily.

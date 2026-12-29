@@ -12,7 +12,7 @@ h1,.big{font-family:'Cormorant Garamond',Georgia,serif}
 h1{font-size:40px;font-style:italic;font-weight:400;line-height:1.1}
 .big{font-size:82px;font-weight:300;line-height:1.05;font-variant-numeric:lining-nums}
 .dim{color:var(--dim)}.c{text-align:center;align-items:center}
-.card,select,textarea{font:inherit;color:inherit;background:var(--text5);border:1px solid var(--a18);border-radius:26px;padding:15px 18px;margin-top:10px;width:100%;text-align:left}
+.card,select,textarea,input{font:inherit;color:inherit;background:var(--text5);border:1px solid var(--a18);border-radius:26px;padding:15px 18px;margin-top:10px;width:100%;text-align:left}
 option{color:#000}
 .row{display:flex;justify-content:space-between;gap:10px}
 .bar{height:4px;border-radius:3px;background:var(--text10);margin-top:11px;width:100%}
@@ -26,9 +26,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arch svg{width:236px;height:236px;filter:drop-shadow(0 8px 22px var(--b70))}
 .garden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
 .garden svg{width:100%;aspect-ratio:3/4;border-radius:40px 40px 18px 18px;padding:6px;border:1px solid var(--a20)}
+.vs{display:flex;align-items:center;justify-content:space-between;width:100%;margin:24px 0}.vs>div{display:flex;flex-direction:column;align-items:center}
+.vs svg{width:130px;height:130px}.vs .big{font-size:34px}.vs em{font:italic 34px "Cormorant Garamond",serif;color:var(--a)}
+.card.me{border-color:var(--a)}
 .garden .wilt{filter:grayscale(1) opacity(.45)}
 </style>
 <svg width="0" height="0" style="position:absolute" id="defs"></svg>
 <main id="m"></main>
 <script src="look.js"></script>
+<script src="score.js"></script>
 <script src="app.js"></script>
