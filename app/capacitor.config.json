@@ -1,5 +1,10 @@
 {
   "appId": "app.ekagrax",
   "appName": "EkagraX",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
 }
